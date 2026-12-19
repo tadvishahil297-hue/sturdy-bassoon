@@ -19,7 +19,7 @@ public class WakeWordService extends Service {
         PendingIntent pi = PendingIntent.getActivity(this, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification n = new Notification.Builder(this, CHANNEL)
             .setContentTitle("ULTRON voice activation")
-            .setContentText("Listening for “Hey Ultron”")
+            .setContentText("Listening for “Harry”")
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setContentIntent(pi)
             .setOngoing(true).build();
@@ -64,7 +64,7 @@ public class WakeWordService extends Service {
         if (matches == null) return;
         for (String phrase : matches) {
             String normalized = phrase.toLowerCase(Locale.ROOT).replaceAll("[^a-z ]", " ").replaceAll("\\s+", " ").trim();
-            if (normalized.contains("hey ultron") || normalized.equals("ultron")) {
+            if (normalized.equals("harry") || normalized.equals("hey harry") || normalized.startsWith("harry ") || normalized.startsWith("hey harry ")) {
                 stopping = true;
                 Intent launch = new Intent(this, MainActivity.class);
                 launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
