@@ -19,260 +19,320 @@ public class MainActivity extends Activity {
     private static final int VOICE_REQUEST = 101;
     private EditText command;
     private TextView response, status;
-    private int red = Color.rgb(255, 48, 55);
-    private int muted = Color.rgb(145, 153, 169);
+    private final int bg = Color.rgb(3, 8, 16);
+    private final int panelColor = Color.rgb(7, 17, 29);
+    private final int blue = Color.rgb(52, 205, 255);
+    private final int cyan = Color.rgb(119, 226, 255);
+    private final int gold = Color.rgb(255, 174, 48);
+    private final int muted = Color.rgb(139, 169, 190);
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.rgb(7, 9, 14));
-        getWindow().setNavigationBarColor(Color.rgb(7, 9, 14));
+        getWindow().setStatusBarColor(Color.rgb(2, 6, 12));
+        getWindow().setNavigationBarColor(Color.rgb(2, 6, 12));
         getWindow().getDecorView().setSystemUiVisibility(0);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.rgb(7, 9, 14));
+        root.setBackgroundColor(bg);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(dp(22), dp(18), dp(22), dp(28));
+        page.setPadding(dp(16), dp(13), dp(16), dp(22));
         scroll.addView(page);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView logo = text("U", 22, Color.WHITE, true);
-        logo.setGravity(Gravity.CENTER);
-        GradientDrawable logoBg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-                new int[]{Color.rgb(255,75,70), Color.rgb(120,10,22)});
-        logoBg.setCornerRadius(dp(13)); logo.setBackground(logoBg);
-        header.addView(logo, new LinearLayout.LayoutParams(dp(46), dp(46)));
-        LinearLayout names = new LinearLayout(this); names.setOrientation(LinearLayout.VERTICAL);
-        names.setPadding(dp(12), 0, 0, 0);
-        names.addView(text("ULTRON", 19, Color.WHITE, true));
-        names.addView(text("PERSONAL INTELLIGENCE SYSTEM", 9, muted, true));
-        header.addView(names, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView live = text("● ONLINE", 10, Color.rgb(255,85,85), true);
-        header.addView(live);
+        TextView emblem = text("A", 31, Color.rgb(255, 72, 54), true);
+        emblem.setGravity(Gravity.CENTER);
+        header.addView(emblem, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        LinearLayout brand = new LinearLayout(this);
+        brand.setOrientation(LinearLayout.VERTICAL);
+        brand.setPadding(dp(8), 0, 0, 0);
+        brand.addView(text("ULTRON AI", 20, Color.WHITE, true));
+        brand.addView(text("v1.2  |  PERSONAL ASSISTANT", 9, cyan, true));
+        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout online = panel();
+        online.setPadding(dp(10), dp(8), dp(10), dp(8));
+        online.setOrientation(LinearLayout.VERTICAL);
+        online.addView(text("● ONLINE", 10, Color.rgb(47, 235, 178), true));
+        online.addView(text("◉ AI CORE: READY", 9, cyan, true));
+        header.addView(online);
         page.addView(header);
 
-        TextView greeting = text("Good evening, Shahil.", 25, Color.WHITE, true);
-        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(-1, -2);
-        gp.topMargin = dp(30); page.addView(greeting, gp);
-        TextView sub = text("Systems are standing by. What is the objective?", 13, muted, false);
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
-        sp.topMargin = dp(7); page.addView(sub, sp);
+        TextView welcome = text("Good evening, Shahil.", 22, Color.WHITE, true);
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(-1, -2);
+        wp.topMargin = dp(19); page.addView(welcome, wp);
+        TextView tagline = text("Your personal intelligence system is standing by.", 12, muted, false);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(-1, -2);
+        tp.topMargin = dp(4); page.addView(tagline, tp);
 
         FrameLayout coreFrame = new FrameLayout(this);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, dp(250));
-        cp.topMargin = dp(8); page.addView(coreFrame, cp);
+        LinearLayout.LayoutParams cfp = new LinearLayout.LayoutParams(-1, dp(310));
+        cfp.topMargin = dp(5); page.addView(coreFrame, cfp);
         CoreView core = new CoreView();
-        FrameLayout.LayoutParams coreLp = new FrameLayout.LayoutParams(dp(225), dp(225), Gravity.CENTER);
-        coreFrame.addView(core, coreLp);
-        TextView coreLabel = text("ULTRON CORE  /  V1.2", 10, muted, true);
-        coreLabel.setGravity(Gravity.CENTER);
-        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
-        clp.bottomMargin = dp(2); coreFrame.addView(coreLabel, clp);
+        coreFrame.addView(core, new FrameLayout.LayoutParams(-1, -1));
+        TextView coreCaption = text("HOLOGRAPHIC CORE  •  SYSTEM ACTIVE", 9, cyan, true);
+        coreCaption.setGravity(Gravity.CENTER);
+        FrameLayout.LayoutParams ccp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+        ccp.bottomMargin = dp(2); coreFrame.addView(coreCaption, ccp);
 
-        LinearLayout stateCard = panel();
-        stateCard.setOrientation(LinearLayout.VERTICAL);
-        stateCard.addView(text("SYSTEM STATUS", 10, muted, true));
-        status = text("All primary systems operational", 14, Color.WHITE, true);
+        LinearLayout nav = new LinearLayout(this);
+        nav.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, dp(70));
+        np.topMargin = dp(10); page.addView(nav, np);
+        addNav(nav, "▦", "Apps", () -> openApps());
+        addNav(nav, "▣", "Calendar", () -> openCalendar());
+        addNav(nav, "☎", "Phone", () -> openDialer());
+        addNav(nav, "▤", "Messages", () -> openMessages());
+        addNav(nav, "♫", "Music", () -> openMusic());
+
+        LinearLayout voiceCard = panel();
+        voiceCard.setOrientation(LinearLayout.VERTICAL);
+        voiceCard.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams vcp = new LinearLayout.LayoutParams(-1, -2);
+        vcp.topMargin = dp(12); page.addView(voiceCard, vcp);
+        voiceCard.addView(text("Hello Shahil…", 20, Color.WHITE, true));
+        TextView prompt = text("How can I help you today?", 13, cyan, false);
+        LinearLayout.LayoutParams prp = new LinearLayout.LayoutParams(-2, -2);
+        prp.topMargin = dp(4); voiceCard.addView(prompt, prp);
+        Button listen = button("◉   HEY ULTRON  •  VOICE", true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(49));
+        lp.topMargin = dp(14); voiceCard.addView(listen, lp);
+        listen.setOnClickListener(v -> startVoiceInput());
+        status = text("VOICE SYSTEM READY  •  SAY “HEY ULTRON”", 10, cyan, true);
+        status.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(-1, -2);
-        stp.topMargin = dp(8); stateCard.addView(status, stp);
-        TextView detail = text("Voice interface ready  •  Local UI active", 11, muted, false);
-        LinearLayout.LayoutParams dtp = new LinearLayout.LayoutParams(-1, -2);
-        dtp.topMargin = dp(5); stateCard.addView(detail, dtp);
-        LinearLayout.LayoutParams cardp = new LinearLayout.LayoutParams(-1, -2);
-        cardp.topMargin = dp(14); page.addView(stateCard, cardp);
+        stp.topMargin = dp(9); voiceCard.addView(status, stp);
 
-        TextView ask = text("COMMAND INTERFACE", 10, muted, true);
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(-1, -2);
-        ap.topMargin = dp(23); page.addView(ask, ap);
+        TextView cmdTitle = text("COMMAND CONSOLE", 10, cyan, true);
+        LinearLayout.LayoutParams ctp = new LinearLayout.LayoutParams(-1, -2);
+        ctp.topMargin = dp(18); page.addView(cmdTitle, ctp);
         command = new EditText(this);
         command.setSingleLine(true);
         command.setTextColor(Color.WHITE);
-        command.setHintTextColor(Color.rgb(105,112,126));
-        command.setHint("Enter your command...");
-        command.setTextSize(14);
-        command.setPadding(dp(15), dp(13), dp(15), dp(13));
-        command.setBackground(round(Color.rgb(18,22,31), dp(13), Color.rgb(48,52,63)));
-        LinearLayout.LayoutParams inp = new LinearLayout.LayoutParams(-1, dp(52));
-        inp.topMargin = dp(10); page.addView(command, inp);
+        command.setHintTextColor(muted);
+        command.setHint("Type a command…");
+        command.setTextSize(13);
+        command.setPadding(dp(13), dp(10), dp(13), dp(10));
+        command.setBackground(round(Color.rgb(6, 18, 30), dp(12), Color.rgb(30, 126, 160)));
+        LinearLayout.LayoutParams inp = new LinearLayout.LayoutParams(-1, dp(48));
+        inp.topMargin = dp(8); page.addView(command, inp);
+        Button execute = button("EXECUTE COMMAND", false);
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(-1, dp(43));
+        ep.topMargin = dp(7); page.addView(execute, ep);
+        execute.setOnClickListener(v -> runCommand());
 
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams actp = new LinearLayout.LayoutParams(-1, dp(49));
-        actp.topMargin = dp(10); page.addView(actions, actp);
-        Button send = button("EXECUTE  ↗", true);
-        actions.addView(send, new LinearLayout.LayoutParams(0, -1, 1));
-        Button mic = button("◉  VOICE", false);
-        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(0, -1, 1);
-        mp.leftMargin = dp(9); actions.addView(mic, mp);
-        send.setOnClickListener(v -> runCommand());
-        mic.setOnClickListener(v -> startVoiceInput());
+        LinearLayout panels = new LinearLayout(this);
+        panels.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(-1, -2);
+        pp.topMargin = dp(15); page.addView(panels, pp);
+        LinearLayout briefing = panel();
+        briefing.setOrientation(LinearLayout.VERTICAL);
+        briefing.addView(text("TODAY’S BRIEFING", 10, cyan, true));
+        addInfo(briefing, "▣", "No upcoming events");
+        addInfo(briefing, "☀", "Weather needs connection");
+        addInfo(briefing, "⌖", "Vadodara");
+        LinearLayout quick = panel();
+        quick.setOrientation(LinearLayout.VERTICAL);
+        quick.addView(text("QUICK ACTIONS", 10, cyan, true));
+        addQuick(quick, "▶", "Open YouTube", () -> openUrl("https://www.youtube.com"));
+        addQuick(quick, "♫", "Play Music", () -> openMusic());
+        addQuick(quick, "⚙", "Settings", () -> openSettings());
+        addQuick(quick, "⌂", "Home screen", () -> moveTaskToBack(true));
+        LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, -2, 1);
+        half.rightMargin = dp(5); panels.addView(briefing, half);
+        LinearLayout.LayoutParams half2 = new LinearLayout.LayoutParams(0, -2, 1);
+        half2.leftMargin = dp(5); panels.addView(quick, half2);
 
-        TextView replyTitle = text("ULTRON RESPONSE", 10, muted, true);
+        TextView replyTitle = text("ULTRON RESPONSE", 10, cyan, true);
         LinearLayout.LayoutParams rtp = new LinearLayout.LayoutParams(-1, -2);
-        rtp.topMargin = dp(22); page.addView(replyTitle, rtp);
-        LinearLayout replyCard = panel();
-        response = text("Awaiting your instruction, Shahil.", 13, Color.rgb(224,226,233), false);
-        replyCard.addView(response);
-        LinearLayout.LayoutParams rcp = new LinearLayout.LayoutParams(-1, -2);
-        rcp.topMargin = dp(9); page.addView(replyCard, rcp);
+        rtp.topMargin = dp(16); page.addView(replyTitle, rtp);
+        LinearLayout reply = panel();
+        response = text("Awaiting your instruction, Shahil.", 12, Color.WHITE, false);
+        reply.addView(response);
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
+        rp.topMargin = dp(7); page.addView(reply, rp);
 
-        TextView quick = text("QUICK ACCESS", 10, muted, true);
-        LinearLayout.LayoutParams qtp = new LinearLayout.LayoutParams(-1, -2);
-        qtp.topMargin = dp(22); page.addView(quick, qtp);
-        LinearLayout shortcuts = new LinearLayout(this);
-        shortcuts.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams sh = new LinearLayout.LayoutParams(-1, dp(58));
-        sh.topMargin = dp(10); page.addView(shortcuts, sh);
-        addShortcut(shortcuts, "◷", "TIME");
-        addShortcut(shortcuts, "⌂", "HOME");
-        addShortcut(shortcuts, "⚙", "SYSTEM");
-
-        TextView footer = text("ULTRON AI  •  BUILT FOR SHAHIL", 9, Color.rgb(83,91,106), true);
+        TextView footer = text("ULTRON AI  •  J.A.R.V.I.S. INSPIRED", 9, muted, true);
         footer.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, -2);
-        fp.topMargin = dp(25); page.addView(footer, fp);
+        fp.topMargin = dp(20); page.addView(footer, fp);
 
         setContentView(root);
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 202);
-        } else {
-            startWakeService();
-        }
+        } else startWakeService();
         core.start();
-        greeting.setAlpha(0f); greeting.animate().alpha(1f).setDuration(650).start();
-        stateCard.setAlpha(0f); stateCard.setTranslationY(dp(12));
-        stateCard.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(550).start();
+        welcome.setAlpha(0f); welcome.animate().alpha(1f).setDuration(650).start();
+        voiceCard.setAlpha(0f); voiceCard.setTranslationY(dp(10));
+        voiceCard.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(600).start();
+    }
+
+    private void addNav(LinearLayout row, String icon, String label, Runnable action) {
+        LinearLayout tile = panel(); tile.setGravity(Gravity.CENTER);
+        tile.setPadding(dp(2), dp(7), dp(2), dp(7));
+        TextView glyph = text(icon, 22, cyan, true); glyph.setGravity(Gravity.CENTER);
+        tile.addView(glyph);
+        TextView caption = text(label, 9, Color.WHITE, true); caption.setGravity(Gravity.CENTER);
+        tile.addView(caption);
+        tile.setOnClickListener(v -> action.run());
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1);
+        p.rightMargin = dp(4); row.addView(tile, p);
+    }
+    private void addInfo(LinearLayout box, String icon, String value) {
+        TextView t = text(icon + "  " + value, 10, Color.WHITE, false);
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+        p.topMargin = dp(10); box.addView(t, p);
+    }
+    private void addQuick(LinearLayout box, String icon, String value, Runnable action) {
+        TextView t = text(icon + "  " + value, 10, Color.WHITE, false);
+        t.setPadding(0, dp(8), 0, dp(2)); t.setOnClickListener(v -> action.run()); box.addView(t);
     }
 
     private void startWakeService() {
-        Intent service = new Intent(this, WakeWordService.class);
-        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service);
-        else startService(service);
-        status.setText("Wake-word listener starting • Say Hey Ultron");
+        try {
+            Intent service = new Intent(this, WakeWordService.class);
+            if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service);
+            else startService(service);
+            if (status != null) status.setText("VOICE SERVICE STARTING  •  SAY “HEY ULTRON”");
+        } catch (Exception e) {
+            if (status != null) status.setText("VOICE SERVICE NEEDS PERMISSION");
+        }
     }
-
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(requestCode, permissions, results);
         if (requestCode == 202 && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startWakeService();
-        else if (requestCode == 202) status.setText("Microphone permission is required for voice activation");
+        else if (requestCode == 202 && status != null) status.setText("Microphone permission is required");
     }
-
     @Override protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
+        super.onNewIntent(intent); setIntent(intent);
         if (intent != null && intent.getBooleanExtra("ultron_wake", false)) {
-            response.setText("I'm listening, Shahil. What can I do for you?");
+            if (response != null) response.setText("I'm listening, Shahil. What can I do for you?");
             startVoiceInput();
         }
     }
-
     private void runCommand() {
         String value = command.getText().toString().trim();
-        if (value.isEmpty()) { response.setText("Please enter an objective first."); return; }
-        response.setText("Command received: “" + value + "”\n\nThe interface is ready. Connect an AI provider to enable intelligent responses and actions.");
-        status.setText("Command received • Awaiting AI engine connection");
+        if (value.isEmpty()) { response.setText("Please speak or enter a command first."); return; }
+        response.setText("Command received: “" + value + "”\n\nThe interface is active. An AI provider is still required for intelligent answers.");
+        if (status != null) status.setText("COMMAND CAPTURED  •  AI ENGINE NOT CONNECTED");
         command.setText("");
     }
-
     private void startVoiceInput() {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
         i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to Ultron");
         try { startActivityForResult(i, VOICE_REQUEST); }
-        catch (Exception e) { response.setText("Voice recognition is not available on this device."); }
+        catch (Exception e) { response.setText("Voice recognition is unavailable on this device."); }
     }
-
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == VOICE_REQUEST && resultCode == RESULT_OK && data != null) {
             ArrayList<String> matches = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             if (matches != null && !matches.isEmpty()) {
                 command.setText(matches.get(0));
-                response.setText("Voice command captured. Press EXECUTE to continue.");
+                response.setText("Voice command captured. Tap EXECUTE COMMAND.");
             }
         }
     }
-
-    private void addShortcut(LinearLayout row, String symbol, String label) {
-        LinearLayout tile = panel();
-        tile.setGravity(Gravity.CENTER);
-        tile.setPadding(dp(5), dp(5), dp(5), dp(5));
-        tile.addView(text(symbol + "  " + label, 10, Color.rgb(220,222,230), true));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -1, 1);
-        p.rightMargin = dp(6); row.addView(tile, p);
+    private void openApps() { startActivity(new Intent(Intent.ACTION_ALL_APPS)); }
+    private void openCalendar() { launch(Intent.ACTION_MAIN, "com.google.android.calendar"); }
+    private void openDialer() { startActivity(new Intent(Intent.ACTION_DIAL)); }
+    private void openMessages() { launch(Intent.ACTION_MAIN, "com.google.android.apps.messaging"); }
+    private void openMusic() {
+        try { startActivity(getPackageManager().getLaunchIntentForPackage("com.spotify.music")); }
+        catch (Exception e) { openUrl("https://music.youtube.com"); }
     }
-
+    private void launch(String action, String pkg) {
+        Intent i = getPackageManager().getLaunchIntentForPackage(pkg);
+        if (i != null) startActivity(i); else response.setText("That app is not installed. Please install it first.");
+    }
+    private void openSettings() { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); }
+    private void openUrl(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); }
+        catch (Exception e) { response.setText("Unable to open this destination."); }
+    }
     private LinearLayout panel() {
         LinearLayout box = new LinearLayout(this);
-        box.setPadding(dp(15), dp(14), dp(15), dp(14));
-        box.setBackground(round(Color.rgb(15,19,27), dp(15), Color.rgb(38,43,54)));
-        return box;
+        box.setPadding(dp(11), dp(11), dp(11), dp(11));
+        GradientDrawable d = round(panelColor, dp(13), Color.rgb(24, 111, 145));
+        box.setBackground(d); return box;
     }
-
     private Button button(String label, boolean primary) {
-        Button b = new Button(this);
-        b.setText(label); b.setTextSize(11); b.setAllCaps(false);
-        b.setTypeface(null, Typeface.BOLD); b.setTextColor(Color.WHITE);
+        Button b = new Button(this); b.setText(label); b.setTextSize(11);
+        b.setAllCaps(false); b.setTypeface(null, Typeface.BOLD); b.setTextColor(Color.WHITE);
         b.setPadding(dp(8), 0, dp(8), 0);
-        b.setBackground(round(primary ? Color.rgb(177,27,39) : Color.rgb(24,29,40), dp(12),
-                primary ? Color.rgb(255,75,78) : Color.rgb(57,64,78)));
+        b.setBackground(round(primary ? Color.rgb(8, 67, 94) : Color.rgb(8, 27, 42),
+                dp(12), primary ? blue : Color.rgb(32, 130, 165)));
         return b;
     }
-
     private TextView text(String value, int size, int color, boolean bold) {
         TextView t = new TextView(this); t.setText(value); t.setTextSize(size);
-        t.setTextColor(color); if (bold) t.setTypeface(null, Typeface.BOLD);
-        return t;
+        t.setTextColor(color); if (bold) t.setTypeface(null, Typeface.BOLD); return t;
     }
-
     private GradientDrawable round(int color, int radius, int stroke) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(color); d.setCornerRadius(radius); d.setStroke(dp(1), stroke); return d;
+        GradientDrawable d = new GradientDrawable(); d.setColor(color);
+        d.setCornerRadius(radius); d.setStroke(dp(1), stroke); return d;
     }
-
     private int dp(int v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
     private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
 
     private class CoreView extends View {
-        private Paint p = new Paint(3);
-        private float rotation = 0f, pulse = 0f;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private float rotation = 0, pulse = 0.8f;
         private ValueAnimator spin, breathe;
         CoreView() { super(MainActivity.this); setLayerType(View.LAYER_TYPE_SOFTWARE, null); }
         void start() {
-            spin = ValueAnimator.ofFloat(0, 360); spin.setDuration(12000); spin.setRepeatCount(-1);
-            spin.setInterpolator(new LinearInterpolator());
+            spin = ValueAnimator.ofFloat(0, 360); spin.setDuration(18000);
+            spin.setRepeatCount(ValueAnimator.INFINITE); spin.setInterpolator(new LinearInterpolator());
             spin.addUpdateListener(a -> { rotation = (float)a.getAnimatedValue(); invalidate(); }); spin.start();
-            breathe = ValueAnimator.ofFloat(0.65f, 1f); breathe.setDuration(1300); breathe.setRepeatMode(ValueAnimator.REVERSE);
-            breathe.setRepeatCount(-1); breathe.setInterpolator(new AccelerateDecelerateInterpolator());
+            breathe = ValueAnimator.ofFloat(.72f, 1f); breathe.setDuration(1500);
+            breathe.setRepeatMode(ValueAnimator.REVERSE); breathe.setRepeatCount(ValueAnimator.INFINITE);
+            breathe.setInterpolator(new AccelerateDecelerateInterpolator());
             breathe.addUpdateListener(a -> { pulse = (float)a.getAnimatedValue(); invalidate(); }); breathe.start();
         }
         @Override protected void onDraw(Canvas c) {
             super.onDraw(c);
-            float x=getWidth()/2f, y=getHeight()/2f, r=Math.min(x,y)*0.78f;
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1.4f));
-            p.setColor(Color.argb(55,255,55,65)); c.drawCircle(x,y,r,p);
-            p.setStrokeWidth(dp(2)); p.setColor(Color.argb(160,255,55,65));
-            c.save(); c.rotate(rotation,x,y); c.drawArc(x-r+dp(7),y-r+dp(7),x+r-dp(7),y+r-dp(7),25,105,false,p);
-            c.drawArc(x-r+dp(7),y-r+dp(7),x+r-dp(7),y+r-dp(7),205,65,false,p); c.restore();
-            p.setStrokeWidth(dp(1)); p.setColor(Color.argb(90,255,90,95));
-            c.save(); c.rotate(-rotation*0.7f,x,y); c.drawOval(x-r*.76f,y-r*.92f,x+r*.76f,y+r*.92f,p); c.restore();
-            p.setStyle(Paint.Style.FILL); p.setColor(Color.argb(22,255,35,45)); c.drawCircle(x,y,r*.58f,p);
-            p.setColor(Color.argb((int)(75*pulse),255,35,45)); p.setShadowLayer(dp(24),0,0,Color.rgb(255,30,45));
-            c.drawCircle(x,y,r*.37f*pulse,p); p.clearShadowLayer();
-            p.setColor(Color.rgb(255,75,80)); c.drawCircle(x,y,r*.19f*pulse,p);
-            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1.2f)); p.setColor(Color.argb(180,255,125,125));
-            c.drawCircle(x,y,r*.48f,p);
-            p.setStyle(Paint.Style.FILL); p.setColor(Color.WHITE); c.drawCircle(x,y,dp(3),p);
+            float x = getWidth()/2f, y = getHeight()/2f - dp(4);
+            float r = Math.min(getWidth()*.34f, getHeight()*.39f);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1));
+            p.setColor(Color.argb(50, 45, 190, 255)); c.drawCircle(x,y,r*1.42f,p);
+            p.setColor(Color.argb(110, 255, 172, 40)); c.drawCircle(x,y,r,p);
+            c.save(); c.rotate(rotation,x,y);
+            p.setStrokeWidth(dp(2)); p.setColor(Color.argb(210,255,181,65));
+            c.drawOval(x-r*1.55f,y-r*.42f,x+r*1.55f,y+r*.42f,p);
+            p.setStrokeWidth(dp(1)); p.setColor(Color.argb(150,255,205,100));
+            c.drawOval(x-r*1.32f,y-r*.28f,x+r*1.32f,y+r*.28f,p);
+            c.drawArc(x-r*1.18f,y-r*1.18f,x+r*1.18f,y+r*1.18f,25,100,false,p);
+            c.drawArc(x-r*1.18f,y-r*1.18f,x+r*1.18f,y+r*1.18f,205,100,false,p);
+            c.restore();
+            p.setColor(Color.argb(80,255,177,45)); p.setStrokeWidth(dp(1));
+            for (int i=-3;i<=3;i++) {
+                float yy = y + i*r*.23f;
+                float half = (float)Math.sqrt(Math.max(0, r*r- (yy-y)*(yy-y)));
+                c.drawOval(x-half, yy-r*.075f, x+half, yy+r*.075f,p);
+            }
+            c.save(); c.rotate(rotation*.55f,x,y);
+            c.drawOval(x-r*.38f,y-r,x+r*.38f,y+r,p);
+            c.drawOval(x-r*.68f,y-r,x+r*.68f,y+r,p);
+            c.restore();
+            p.setStyle(Paint.Style.FILL); p.setColor(Color.argb(35,255,166,40));
+            p.setShadowLayer(dp(26),0,0,gold); c.drawCircle(x,y,r*.73f*pulse,p); p.clearShadowLayer();
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(2));
+            p.setColor(Color.argb(210,255,198,91)); c.drawCircle(x,y,r*.73f,p);
+            p.setStyle(Paint.Style.FILL); p.setColor(Color.rgb(255,196,85));
+            p.setTextAlign(Paint.Align.CENTER); p.setTypeface(Typeface.create("sans-serif-light",Typeface.NORMAL));
+            p.setTextSize(r*.78f); c.drawText("A",x,y+r*.27f,p);
+            p.setTextSize(dp(8)); p.setColor(cyan); c.drawText("ULTRON CORE",x,y+r*1.68f,p);
         }
         @Override protected void onDetachedFromWindow() {
-            if (spin != null) spin.cancel(); if (breathe != null) breathe.cancel(); super.onDetachedFromWindow();
+            if (spin != null) spin.cancel(); if (breathe != null) breathe.cancel();
+            super.onDetachedFromWindow();
         }
     }
 }
