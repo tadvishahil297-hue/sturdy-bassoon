@@ -106,7 +106,7 @@ public class MainActivity extends Activity {
         TextView prompt = text("How can I help you today?", 13, cyan, false);
         LinearLayout.LayoutParams prp = new LinearLayout.LayoutParams(-2, -2);
         prp.topMargin = dp(4); voiceCard.addView(prompt, prp);
-        Button listen = button("◉   HEY ULTRON  •  VOICE", true);
+        Button listen = button("◉   HARRY  •  VOICE", true);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(49));
         lp.topMargin = dp(14); voiceCard.addView(listen, lp);
         listen.setOnClickListener(v -> startVoiceInput());
