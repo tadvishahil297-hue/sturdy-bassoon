@@ -228,7 +228,9 @@ public class MainActivity extends Activity {
         if (value.isEmpty()) { response.setText("Please speak or enter a command first."); return; }
         String q = value.toLowerCase(Locale.ROOT).trim();
         String reply;
-        if (q.contains("start voice recording") || q.equals("record my voice") || q.equals("start recording")) { startVoiceRecording(); reply = recording ? "Voice recording started. Say Harry, stop recording when finished." : "I could not start the recording. Check microphone permission."; }\n        else if (q.contains("stop recording") || q.contains("stop voice recording")) { stopVoiceRecording(); reply = "Voice recording stopped and saved inside ULTRON app storage."; }\n        else if (q.contains("open whatsapp")) { launch(Intent.ACTION_MAIN, "com.whatsapp"); reply = "Opening WhatsApp."; }
+        if (q.contains("start voice recording") || q.equals("record my voice") || q.equals("start recording")) { startVoiceRecording(); reply = recording ? "Voice recording started. Say Harry, stop recording when finished." : "I could not start the recording. Check microphone permission."; }
+        else if (q.contains("stop recording") || q.contains("stop voice recording")) { stopVoiceRecording(); reply = "Voice recording stopped and saved inside ULTRON app storage."; }
+        else if (q.contains("open whatsapp")) { launch(Intent.ACTION_MAIN, "com.whatsapp"); reply = "Opening WhatsApp."; }
         else if (q.contains("open youtube")) { openUrl("https://www.youtube.com"); reply = "Opening YouTube."; }
         else if (q.contains("open spotify") || q.contains("play music")) { openMusic(); reply = "Opening your music app."; }
         else if (q.contains("open calendar")) { openCalendar(); reply = "Opening Calendar."; }
@@ -287,7 +289,9 @@ public class MainActivity extends Activity {
         recorder.release(); recorder = null; recording = false;
         if (status != null) status.setText("VOICE RECORDING SAVED IN APP STORAGE");
     }
-    private void speak(String message) { if (speaker != null) speaker.speak(message, TextToSpeech.QUEUE_FLUSH, null, "ultron_reply"); }\n    @Override protected void onDestroy() { if (recording) stopVoiceRecording(); if (speaker != null) { speaker.stop(); speaker.shutdown(); } super.onDestroy(); }\n    private void openApps() { startActivity(new Intent(Intent.ACTION_ALL_APPS)); }
+    private void speak(String message) { if (speaker != null) speaker.speak(message, TextToSpeech.QUEUE_FLUSH, null, "ultron_reply"); }
+    @Override protected void onDestroy() { if (recording) stopVoiceRecording(); if (speaker != null) { speaker.stop(); speaker.shutdown(); } super.onDestroy(); }
+    private void openApps() { startActivity(new Intent(Intent.ACTION_ALL_APPS)); }
     private void openCalendar() { launch(Intent.ACTION_MAIN, "com.google.android.calendar"); }
     private void openDialer() { startActivity(new Intent(Intent.ACTION_DIAL)); }
     private void openMessages() { launch(Intent.ACTION_MAIN, "com.google.android.apps.messaging"); }
