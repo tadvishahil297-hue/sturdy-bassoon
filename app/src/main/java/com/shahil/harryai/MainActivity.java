@@ -207,7 +207,7 @@ public class MainActivity extends Activity {
         d.setColor(color); d.setCornerRadius(radius); d.setStroke(dp(1), stroke); return d;
     }
 
-    private int dp(int v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
+    private int dp(int v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }\n    private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
 
     private class CoreView extends View {
         private Paint p = new Paint(3);
