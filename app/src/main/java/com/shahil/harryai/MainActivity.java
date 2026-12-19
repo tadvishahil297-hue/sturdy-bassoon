@@ -3,6 +3,8 @@ package com.shahil.harryai;
 import android.app.Activity;
 import android.os.Bundle;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.Manifest;
 import android.speech.RecognizerIntent;
 import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
@@ -136,10 +138,37 @@ public class MainActivity extends Activity {
         fp.topMargin = dp(25); page.addView(footer, fp);
 
         setContentView(root);
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 202);
+        } else {
+            startWakeService();
+        }
         core.start();
         greeting.setAlpha(0f); greeting.animate().alpha(1f).setDuration(650).start();
         stateCard.setAlpha(0f); stateCard.setTranslationY(dp(12));
         stateCard.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(550).start();
+    }
+
+    private void startWakeService() {
+        Intent service = new Intent(this, WakeWordService.class);
+        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service);
+        else startService(service);
+        status.setText("Wake-word listener starting • Say Hey Ultron");
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == 202 && results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) startWakeService();
+        else if (requestCode == 202) status.setText("Microphone permission is required for voice activation");
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (intent != null && intent.getBooleanExtra("ultron_wake", false)) {
+            response.setText("I'm listening, Shahil. What can I do for you?");
+            startVoiceInput();
+        }
     }
 
     private void runCommand() {
