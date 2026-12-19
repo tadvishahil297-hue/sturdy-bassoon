@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.Manifest;
 import android.speech.RecognizerIntent;
+import android.speech.tts.TextToSpeech;
 import android.graphics.*;
 import android.graphics.drawable.GradientDrawable;
 import android.view.*;
@@ -19,6 +20,7 @@ public class MainActivity extends Activity {
     private static final int VOICE_REQUEST = 101;
     private EditText command;
     private TextView response, status;
+    private TextToSpeech speaker;
     private final int bg = Color.rgb(3, 8, 16);
     private final int panelColor = Color.rgb(7, 17, 29);
     private final int blue = Color.rgb(52, 205, 255);
@@ -103,7 +105,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(49));
         lp.topMargin = dp(14); voiceCard.addView(listen, lp);
         listen.setOnClickListener(v -> startVoiceInput());
-        status = text("VOICE SYSTEM READY  •  SAY “HEY ULTRON”", 10, cyan, true);
+        status = text("VOICE SYSTEM READY  •  SAY “HARRY”", 10, cyan, true);
         status.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams stp = new LinearLayout.LayoutParams(-1, -2);
         stp.topMargin = dp(9); voiceCard.addView(status, stp);
@@ -163,6 +165,7 @@ public class MainActivity extends Activity {
         fp.topMargin = dp(20); page.addView(footer, fp);
 
         setContentView(root);
+        speaker = new TextToSpeech(this, result -> { if (result == TextToSpeech.SUCCESS) speaker.setLanguage(Locale.getDefault()); });
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 202);
         } else startWakeService();
@@ -198,7 +201,7 @@ public class MainActivity extends Activity {
             Intent service = new Intent(this, WakeWordService.class);
             if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service);
             else startService(service);
-            if (status != null) status.setText("VOICE SERVICE STARTING  •  SAY “HEY ULTRON”");
+            if (status != null) status.setText("VOICE SERVICE STARTING  •  SAY “HARRY”");
         } catch (Exception e) {
             if (status != null) status.setText("VOICE SERVICE NEEDS PERMISSION");
         }
@@ -218,8 +221,21 @@ public class MainActivity extends Activity {
     private void runCommand() {
         String value = command.getText().toString().trim();
         if (value.isEmpty()) { response.setText("Please speak or enter a command first."); return; }
-        response.setText("Command received: “" + value + "”\n\nThe interface is active. An AI provider is still required for intelligent answers.");
-        if (status != null) status.setText("COMMAND CAPTURED  •  AI ENGINE NOT CONNECTED");
+        String q = value.toLowerCase(Locale.ROOT).trim();
+        String reply;
+        if (q.contains("open whatsapp")) { launch(Intent.ACTION_MAIN, "com.whatsapp"); reply = "Opening WhatsApp."; }
+        else if (q.contains("open youtube")) { openUrl("https://www.youtube.com"); reply = "Opening YouTube."; }
+        else if (q.contains("open spotify") || q.contains("play music")) { openMusic(); reply = "Opening your music app."; }
+        else if (q.contains("open calendar")) { openCalendar(); reply = "Opening Calendar."; }
+        else if (q.contains("open settings")) { openSettings(); reply = "Opening Settings."; }
+        else if (q.contains("open phone") || q.equals("call") || q.startsWith("call ")) { openDialer(); reply = "Opening the phone dialer. Please review the number and place the call."; }
+        else if (q.contains("open messages")) { openMessages(); reply = "Opening Messages."; }
+        else if (q.contains("open clash of clans") || q.contains("play clash of clans")) { launch(Intent.ACTION_MAIN, "com.supercell.clashofclans"); reply = "Opening Clash of Clans."; }
+        else if (q.equals("go home") || q.equals("home screen")) { moveTaskToBack(true); reply = "Returning to your home screen."; }
+        else { reply = "I heard: " + value + ". Basic phone actions are available. Connect a secure AI provider for general questions and more commands."; }
+        response.setText(reply);
+        if (status != null) status.setText("COMMAND RECEIVED  •  " + (q.startsWith("open ") ? "APP ACTION" : "READY"));
+        speak(reply);
         command.setText("");
     }
     private void startVoiceInput() {
@@ -236,11 +252,11 @@ public class MainActivity extends Activity {
             ArrayList<String> matches = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             if (matches != null && !matches.isEmpty()) {
                 command.setText(matches.get(0));
-                response.setText("Voice command captured. Tap EXECUTE COMMAND.");
+                runCommand();
             }
         }
     }
-    private void openApps() { startActivity(new Intent(Intent.ACTION_ALL_APPS)); }
+    private void speak(String message) { if (speaker != null) speaker.speak(message, TextToSpeech.QUEUE_FLUSH, null, "ultron_reply"); }\n    @Override protected void onDestroy() { if (speaker != null) { speaker.stop(); speaker.shutdown(); } super.onDestroy(); }\n    private void openApps() { startActivity(new Intent(Intent.ACTION_ALL_APPS)); }
     private void openCalendar() { launch(Intent.ACTION_MAIN, "com.google.android.calendar"); }
     private void openDialer() { startActivity(new Intent(Intent.ACTION_DIAL)); }
     private void openMessages() { launch(Intent.ACTION_MAIN, "com.google.android.apps.messaging"); }
