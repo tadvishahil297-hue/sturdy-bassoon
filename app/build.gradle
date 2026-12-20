@@ -10,7 +10,7 @@ android {
         applicationId 'com.shahil.harryai'
         minSdk 23
         targetSdk 28
-        versionCode 4
+        versionCode 5
         versionName '3.2'
     }
 }
