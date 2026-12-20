@@ -26,12 +26,12 @@ public class MainActivity extends Activity {
     private MediaRecorder recorder;
     private boolean recording = false;
     private String recordingPath = null;
-    private final int bg = Color.rgb(3, 8, 16);
-    private final int panelColor = Color.rgb(7, 17, 29);
-    private final int blue = Color.rgb(52, 205, 255);
-    private final int cyan = Color.rgb(119, 226, 255);
-    private final int gold = Color.rgb(255, 174, 48);
-    private final int muted = Color.rgb(139, 169, 190);
+    private final int bg = Color.rgb(5, 3, 13);
+    private final int panelColor = Color.rgb(17, 9, 31);
+    private final int blue = Color.rgb(157, 82, 255);
+    private final int cyan = Color.rgb(205, 164, 255);
+    private final int gold = Color.rgb(153, 72, 255);
+    private final int muted = Color.rgb(166, 145, 190);
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -53,14 +53,14 @@ public class MainActivity extends Activity {
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView emblem = text("A", 31, Color.rgb(255, 72, 54), true);
+        TextView emblem = text("H", 31, Color.rgb(210, 171, 255), true);
         emblem.setGravity(Gravity.CENTER);
         header.addView(emblem, new LinearLayout.LayoutParams(dp(48), dp(48)));
         LinearLayout brand = new LinearLayout(this);
         brand.setOrientation(LinearLayout.VERTICAL);
         brand.setPadding(dp(8), 0, 0, 0);
-        brand.addView(text("HARRY AI", 20, Color.WHITE, true));
-        brand.addView(text("v3.2  |  PERSONAL ASSISTANT", 9, cyan, true));
+        brand.addView(text("HARRY", 20, Color.WHITE, true));
+        brand.addView(text("VERSION 1.1  |  AI COMPANION", 9, cyan, true));
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout online = panel();
         online.setPadding(dp(10), dp(8), dp(10), dp(8));
@@ -70,10 +70,10 @@ public class MainActivity extends Activity {
         header.addView(online);
         page.addView(header);
 
-        TextView welcome = text("Good evening, Shahil.", 22, Color.WHITE, true);
+        TextView welcome = text("Hello, Shahil.", 22, Color.WHITE, true);
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(-1, -2);
         wp.topMargin = dp(19); page.addView(welcome, wp);
-        TextView tagline = text("Your personal intelligence system is standing by.", 12, muted, false);
+        TextView tagline = text("Your personal AI is ready.", 12, muted, false);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(-1, -2);
         tp.topMargin = dp(4); page.addView(tagline, tp);
 
@@ -82,7 +82,7 @@ public class MainActivity extends Activity {
         cfp.topMargin = dp(5); page.addView(coreFrame, cfp);
         CoreView core = new CoreView();
         coreFrame.addView(core, new FrameLayout.LayoutParams(-1, -1));
-        TextView coreCaption = text("HOLOGRAPHIC CORE  •  SYSTEM ACTIVE", 9, cyan, true);
+        TextView coreCaption = text("HARRY NEURAL CORE  •  ONLINE", 9, cyan, true);
         coreCaption.setGravity(Gravity.CENTER);
         FrameLayout.LayoutParams ccp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
         ccp.bottomMargin = dp(2); coreFrame.addView(coreCaption, ccp);
@@ -125,7 +125,7 @@ public class MainActivity extends Activity {
         command.setHint("Type a command…");
         command.setTextSize(13);
         command.setPadding(dp(13), dp(10), dp(13), dp(10));
-        command.setBackground(round(Color.rgb(6, 18, 30), dp(12), Color.rgb(30, 126, 160)));
+        command.setBackground(round(Color.rgb(6, 18, 30), dp(12), Color.rgb(117, 59, 179)));
         LinearLayout.LayoutParams inp = new LinearLayout.LayoutParams(-1, dp(48));
         inp.topMargin = dp(8); page.addView(command, inp);
         Button execute = button("EXECUTE COMMAND", false);
@@ -325,15 +325,15 @@ public class MainActivity extends Activity {
     private LinearLayout panel() {
         LinearLayout box = new LinearLayout(this);
         box.setPadding(dp(11), dp(11), dp(11), dp(11));
-        GradientDrawable d = round(panelColor, dp(13), Color.rgb(24, 111, 145));
+        GradientDrawable d = round(panelColor, dp(13), Color.rgb(95, 48, 145));
         box.setBackground(d); return box;
     }
     private Button button(String label, boolean primary) {
         Button b = new Button(this); b.setText(label); b.setTextSize(11);
         b.setAllCaps(false); b.setTypeface(null, Typeface.BOLD); b.setTextColor(Color.WHITE);
         b.setPadding(dp(8), 0, dp(8), 0);
-        b.setBackground(round(primary ? Color.rgb(8, 67, 94) : Color.rgb(8, 27, 42),
-                dp(12), primary ? blue : Color.rgb(32, 130, 165)));
+        b.setBackground(round(primary ? Color.rgb(62, 28, 100) : Color.rgb(28, 15, 47),
+                dp(12), primary ? blue : Color.rgb(117, 59, 179)));
         return b;
     }
     private TextView text(String value, int size, int color, boolean bold) {
@@ -367,16 +367,16 @@ public class MainActivity extends Activity {
             float r = Math.min(getWidth()*.34f, getHeight()*.39f);
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(1));
             p.setColor(Color.argb(50, 45, 190, 255)); c.drawCircle(x,y,r*1.42f,p);
-            p.setColor(Color.argb(110, 255, 172, 40)); c.drawCircle(x,y,r,p);
+            p.setColor(Color.argb(110, 153, 72, 255)); c.drawCircle(x,y,r,p);
             c.save(); c.rotate(rotation,x,y);
-            p.setStrokeWidth(dp(2)); p.setColor(Color.argb(210,255,181,65));
+            p.setStrokeWidth(dp(2)); p.setColor(Color.argb(210,183,112,255));
             c.drawOval(x-r*1.55f,y-r*.42f,x+r*1.55f,y+r*.42f,p);
-            p.setStrokeWidth(dp(1)); p.setColor(Color.argb(150,255,205,100));
+            p.setStrokeWidth(dp(1)); p.setColor(Color.argb(150,213,174,255));
             c.drawOval(x-r*1.32f,y-r*.28f,x+r*1.32f,y+r*.28f,p);
             c.drawArc(x-r*1.18f,y-r*1.18f,x+r*1.18f,y+r*1.18f,25,100,false,p);
             c.drawArc(x-r*1.18f,y-r*1.18f,x+r*1.18f,y+r*1.18f,205,100,false,p);
             c.restore();
-            p.setColor(Color.argb(80,255,177,45)); p.setStrokeWidth(dp(1));
+            p.setColor(Color.argb(80,163,91,255)); p.setStrokeWidth(dp(1));
             for (int i=-3;i<=3;i++) {
                 float yy = y + i*r*.23f;
                 float half = (float)Math.sqrt(Math.max(0, r*r- (yy-y)*(yy-y)));
@@ -386,13 +386,13 @@ public class MainActivity extends Activity {
             c.drawOval(x-r*.38f,y-r,x+r*.38f,y+r,p);
             c.drawOval(x-r*.68f,y-r,x+r*.68f,y+r,p);
             c.restore();
-            p.setStyle(Paint.Style.FILL); p.setColor(Color.argb(35,255,166,40));
+            p.setStyle(Paint.Style.FILL); p.setColor(Color.argb(55,145,65,255));
             p.setShadowLayer(dp(26),0,0,gold); c.drawCircle(x,y,r*.73f*pulse,p); p.clearShadowLayer();
             p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(dp(2));
-            p.setColor(Color.argb(210,255,198,91)); c.drawCircle(x,y,r*.73f,p);
-            p.setStyle(Paint.Style.FILL); p.setColor(Color.rgb(255,196,85));
+            p.setColor(Color.argb(210,204,157,255)); c.drawCircle(x,y,r*.73f,p);
+            p.setStyle(Paint.Style.FILL); p.setColor(Color.rgb(218,187,255));
             p.setTextAlign(Paint.Align.CENTER); p.setTypeface(Typeface.create("sans-serif-light",Typeface.NORMAL));
-            p.setTextSize(r*.78f); c.drawText("A",x,y+r*.27f,p);
+            p.setTextSize(r*.78f); c.drawText("H",x,y+r*.27f,p);
             p.setTextSize(dp(8)); p.setColor(cyan); c.drawText("HARRY CORE",x,y+r*1.68f,p);
         }
         @Override protected void onDetachedFromWindow() {
