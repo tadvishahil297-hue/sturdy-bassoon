@@ -149,6 +149,7 @@ public class MainActivity extends Activity {
         addQuick(quick, "▶", "Open YouTube", () -> openUrl("https://www.youtube.com"));
         addQuick(quick, "♫", "Play Music", () -> openMusic());
         addQuick(quick, "⚙", "Settings", () -> openSettings());
+        addQuick(quick, "✦", "Set HARRY as assistant", () -> openAssistantSettings());
         addQuick(quick, "⌂", "Home screen", () -> moveTaskToBack(true));
         LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, -2, 1);
         half.rightMargin = dp(5); panels.addView(briefing, half);
@@ -223,6 +224,19 @@ public class MainActivity extends Activity {
             startVoiceInput();
         }
     }
+    private void openAssistantSettings() {
+        try {
+            Intent intent = new Intent("android.settings.MANAGE_DEFAULT_APPS_SETTINGS");
+            startActivity(intent);
+        } catch (Exception e) {
+            try {
+                startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));
+            } catch (Exception ignored) {
+                if (response != null) response.setText("Open Settings > Apps > Default apps > Digital assistant app.");
+            }
+        }
+    }
+
     private void runCommand() {
         String value = command.getText().toString().trim();
         if (value.isEmpty()) { response.setText("Please speak or enter a command first."); return; }
