@@ -59,8 +59,8 @@ public class MainActivity extends Activity {
         LinearLayout brand = new LinearLayout(this);
         brand.setOrientation(LinearLayout.VERTICAL);
         brand.setPadding(dp(8), 0, 0, 0);
-        brand.addView(text("ULTRON AI", 20, Color.WHITE, true));
-        brand.addView(text("v1.2  |  PERSONAL ASSISTANT", 9, cyan, true));
+        brand.addView(text("HARRY AI", 20, Color.WHITE, true));
+        brand.addView(text("v3.2  |  PERSONAL ASSISTANT", 9, cyan, true));
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout online = panel();
         online.setPadding(dp(10), dp(8), dp(10), dp(8));
@@ -155,7 +155,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams half2 = new LinearLayout.LayoutParams(0, -2, 1);
         half2.leftMargin = dp(5); panels.addView(quick, half2);
 
-        TextView replyTitle = text("ULTRON RESPONSE", 10, cyan, true);
+        TextView replyTitle = text("HARRY RESPONSE", 10, cyan, true);
         LinearLayout.LayoutParams rtp = new LinearLayout.LayoutParams(-1, -2);
         rtp.topMargin = dp(16); page.addView(replyTitle, rtp);
         LinearLayout reply = panel();
@@ -164,7 +164,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
         rp.topMargin = dp(7); page.addView(reply, rp);
 
-        TextView footer = text("ULTRON AI  •  J.A.R.V.I.S. INSPIRED", 9, muted, true);
+        TextView footer = text("HARRY AI  •  DESIGNED BY SHAHIL", 9, muted, true);
         footer.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, -2);
         fp.topMargin = dp(20); page.addView(footer, fp);
@@ -249,7 +249,7 @@ public class MainActivity extends Activity {
         Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault());
-        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to Ultron");
+        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to Harry");
         try { startActivityForResult(i, VOICE_REQUEST); }
         catch (Exception e) { response.setText("Voice recognition is unavailable on this device."); }
     }
@@ -379,7 +379,7 @@ public class MainActivity extends Activity {
             p.setStyle(Paint.Style.FILL); p.setColor(Color.rgb(255,196,85));
             p.setTextAlign(Paint.Align.CENTER); p.setTypeface(Typeface.create("sans-serif-light",Typeface.NORMAL));
             p.setTextSize(r*.78f); c.drawText("A",x,y+r*.27f,p);
-            p.setTextSize(dp(8)); p.setColor(cyan); c.drawText("ULTRON CORE",x,y+r*1.68f,p);
+            p.setTextSize(dp(8)); p.setColor(cyan); c.drawText("HARRY CORE",x,y+r*1.68f,p);
         }
         @Override protected void onDetachedFromWindow() {
             if (spin != null) spin.cancel(); if (breathe != null) breathe.cancel();
