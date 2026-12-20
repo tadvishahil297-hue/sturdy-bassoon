@@ -35,6 +35,96 @@ public class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        if (getSharedPreferences("harry_ui", MODE_PRIVATE).getBoolean("intro_complete", false)) {
+            showDashboard();
+        } else {
+            showEntryScreen();
+        }
+    }
+
+    private void enterHARRY() {
+        getSharedPreferences("harry_ui", MODE_PRIVATE).edit().putBoolean("intro_complete", true).apply();
+        showDashboard();
+    }
+
+    private void showEntryScreen() {
+        getWindow().setStatusBarColor(Color.rgb(7, 3, 17));
+        getWindow().setNavigationBarColor(Color.rgb(7, 3, 17));
+        getWindow().getDecorView().setSystemUiVisibility(0);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setGravity(Gravity.CENTER_HORIZONTAL);
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.rgb(13, 5, 31), Color.rgb(8, 4, 20), Color.rgb(24, 7, 39)});
+        root.setBackground(bg);
+        root.setPadding(dp(26), dp(22), dp(26), dp(24));
+
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView logo = text("H", 24, Color.WHITE, true);
+        logo.setGravity(Gravity.CENTER);
+        GradientDrawable logoBg = round(Color.rgb(65, 24, 103), dp(15), Color.rgb(180, 93, 255));
+        logo.setBackground(logoBg);
+        top.addView(logo, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        LinearLayout name = new LinearLayout(this);
+        name.setOrientation(LinearLayout.VERTICAL);
+        name.setPadding(dp(10), 0, 0, 0);
+        name.addView(text("HARRY", 17, Color.WHITE, true));
+        name.addView(text("YOUR PERSONAL AI", 9, Color.rgb(202, 165, 255), true));
+        top.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView skip = text("SKIP", 10, Color.rgb(213, 188, 238), true);
+        skip.setPadding(dp(12), dp(10), dp(4), dp(10));
+        skip.setOnClickListener(v -> enterHARRY());
+        top.addView(skip);
+        root.addView(top);
+
+        Space spacer = new Space(this);
+        root.addView(spacer, new LinearLayout.LayoutParams(1, 0, .55f));
+        EntryOrbView orb = new EntryOrbView(this);
+        root.addView(orb, new LinearLayout.LayoutParams(-1, dp(255)));
+        TextView smart = text("✦  SMART VOICE ASSISTANT", 9, Color.rgb(215, 175, 255), true);
+        smart.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams smp = new LinearLayout.LayoutParams(-1, -2);
+        smp.topMargin = dp(10); root.addView(smart, smp);
+
+        TextView headline = text("Seamless Control,\nPowered by HARRY", 27, Color.WHITE, true);
+        headline.setGravity(Gravity.CENTER);
+        headline.setLineSpacing(dp(3), 1f);
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1, -2);
+        hp.topMargin = dp(18); root.addView(headline, hp);
+        TextView sub = text("Your personal AI companion, ready to simplify\nyour everyday workflow.", 12, Color.rgb(198, 177, 218), false);
+        sub.setGravity(Gravity.CENTER);
+        sub.setLineSpacing(dp(3), 1f);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
+        sp.topMargin = dp(12); root.addView(sub, sp);
+
+        Space lower = new Space(this);
+        root.addView(lower, new LinearLayout.LayoutParams(1, 0, .45f));
+        Button create = button("Create account", true);
+        create.setTextSize(13);
+        create.setBackground(round(Color.rgb(177, 63, 239), dp(28), Color.rgb(218, 142, 255)));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, dp(52));
+        root.addView(create, cp);
+        create.setOnClickListener(v -> enterHARRY());
+        Button login = button("Log in", false);
+        login.setTextSize(12);
+        login.setBackground(round(Color.rgb(35, 23, 48), dp(28), Color.rgb(100, 72, 125)));
+        LinearLayout.LayoutParams lnp = new LinearLayout.LayoutParams(-1, dp(48));
+        lnp.topMargin = dp(9); root.addView(login, lnp);
+        login.setOnClickListener(v -> enterHARRY());
+        TextView credit = text("DESIGNED BY SHAHIL", 9, Color.rgb(154, 128, 177), true);
+        credit.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams crp = new LinearLayout.LayoutParams(-1, -2);
+        crp.topMargin = dp(16); root.addView(credit, crp);
+        setContentView(root);
+        orb.start();
+        headline.setAlpha(0f); headline.setTranslationY(dp(12));
+        headline.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(650).start();
+        create.setAlpha(0f); create.animate().alpha(1f).setStartDelay(350).setDuration(650).start();
+    }
+
+    private void showDashboard() {
+        super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(2, 6, 12));
         getWindow().setNavigationBarColor(Color.rgb(2, 6, 12));
         getWindow().getDecorView().setSystemUiVisibility(0);
