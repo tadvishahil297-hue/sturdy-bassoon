@@ -80,7 +80,8 @@ public class MainActivity extends Activity {
 
         Space spacer = new Space(this);
         root.addView(spacer, new LinearLayout.LayoutParams(1, 0, .55f));
-        EntryOrbView orb = new EntryOrbView(this);
+        CoreView orb = new CoreView();
+        orb.start();
         root.addView(orb, new LinearLayout.LayoutParams(-1, dp(255)));
         TextView smart = text("✦  SMART VOICE ASSISTANT", 9, Color.rgb(215, 175, 255), true);
         smart.setGravity(Gravity.CENTER);
