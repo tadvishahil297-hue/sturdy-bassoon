@@ -111,7 +111,7 @@ public class MainActivity extends Activity {
         login.setBackground(round(Color.rgb(35, 23, 48), dp(28), Color.rgb(100, 72, 125)));
         LinearLayout.LayoutParams lnp = new LinearLayout.LayoutParams(-1, dp(48));
         lnp.topMargin = dp(9); root.addView(login, lnp);
-        login.setOnClickListener(v -> enterHARRY());
+        login.setOnClickListener(v -> showLoginScreen());
         TextView credit = text("DESIGNED BY SHAHIL", 9, Color.rgb(154, 128, 177), true);
         credit.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams crp = new LinearLayout.LayoutParams(-1, -2);
@@ -121,6 +121,105 @@ public class MainActivity extends Activity {
         headline.setAlpha(0f); headline.setTranslationY(dp(12));
         headline.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(650).start();
         create.setAlpha(0f); create.animate().alpha(1f).setStartDelay(350).setDuration(650).start();
+    }
+
+
+    private void showLoginScreen() {
+        getWindow().setStatusBarColor(Color.rgb(8, 3, 18));
+        getWindow().setNavigationBarColor(Color.rgb(8, 3, 18));
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(25), dp(22), dp(25), dp(24));
+        root.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[]{Color.rgb(18, 6, 39), Color.rgb(7, 4, 17), Color.rgb(20, 6, 34)}));
+
+        TextView back = text("‹   BACK", 12, Color.rgb(211, 178, 247), true);
+        back.setPadding(0, dp(10), 0, dp(12));
+        back.setOnClickListener(v -> showEntryScreen());
+        root.addView(back);
+
+        Space topSpace = new Space(this);
+        root.addView(topSpace, new LinearLayout.LayoutParams(1, 0, .35f));
+        TextView logo = text("H", 34, Color.WHITE, true);
+        logo.setGravity(Gravity.CENTER);
+        logo.setBackground(round(Color.rgb(73, 27, 112), dp(24), Color.rgb(184, 95, 255)));
+        LinearLayout.LayoutParams logoP = new LinearLayout.LayoutParams(dp(76), dp(76));
+        logoP.gravity = Gravity.CENTER_HORIZONTAL;
+        root.addView(logo, logoP);
+
+        TextView title = text("Welcome back", 27, Color.WHITE, true);
+        title.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams titleP = new LinearLayout.LayoutParams(-1, -2);
+        titleP.topMargin = dp(22); root.addView(title, titleP);
+        TextView subtitle = text("Log in to continue with HARRY", 13, Color.rgb(190, 169, 211), false);
+        subtitle.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams subP = new LinearLayout.LayoutParams(-1, -2);
+        subP.topMargin = dp(7); root.addView(subtitle, subP);
+
+        TextView emailLabel = text("EMAIL ADDRESS", 10, Color.rgb(208, 172, 246), true);
+        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(-1, -2);
+        elp.topMargin = dp(35); root.addView(emailLabel, elp);
+        EditText email = new EditText(this);
+        email.setSingleLine(true);
+        email.setInputType( android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        styleAuthField(email, "Enter your email");
+        LinearLayout.LayoutParams eip = new LinearLayout.LayoutParams(-1, dp(54));
+        eip.topMargin = dp(8); root.addView(email, eip);
+
+        TextView passwordLabel = text("PASSWORD", 10, Color.rgb(208, 172, 246), true);
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(-1, -2);
+        plp.topMargin = dp(18); root.addView(passwordLabel, plp);
+        EditText password = new EditText(this);
+        password.setSingleLine(true);
+        password.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        styleAuthField(password, "Enter your password");
+        LinearLayout.LayoutParams pip = new LinearLayout.LayoutParams(-1, dp(54));
+        pip.topMargin = dp(8); root.addView(password, pip);
+
+        TextView forgot = text("Forgot password?", 11, Color.rgb(218, 164, 255), true);
+        forgot.setGravity(Gravity.RIGHT);
+        LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-1, -2);
+        flp.topMargin = dp(12); root.addView(forgot, flp);
+        forgot.setOnClickListener(v -> Toast.makeText(this, "Password recovery will be available after account services are connected.", Toast.LENGTH_LONG).show());
+
+        Button signIn = button("Log in", true);
+        signIn.setTextSize(14);
+        signIn.setBackground(round(Color.rgb(174, 65, 238), dp(28), Color.rgb(220, 145, 255)));
+        LinearLayout.LayoutParams sip = new LinearLayout.LayoutParams(-1, dp(53));
+        sip.topMargin = dp(24); root.addView(signIn, sip);
+        signIn.setOnClickListener(v -> {
+            String mail = email.getText().toString().trim();
+            String pass = password.getText().toString();
+            if (mail.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(this, "Enter email and password", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Login service is not connected yet. No account data was sent.", Toast.LENGTH_LONG).show();
+            }
+        });
+
+        TextView signup = text("New to HARRY?  Create account", 12, Color.rgb(221, 194, 246), true);
+        signup.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams sgp = new LinearLayout.LayoutParams(-1, -2);
+        sgp.topMargin = dp(22); root.addView(signup, sgp);
+        signup.setOnClickListener(v -> Toast.makeText(this, "Account registration will be added with the secure sign-in service.", Toast.LENGTH_LONG).show());
+
+        Space bottomSpace = new Space(this);
+        root.addView(bottomSpace, new LinearLayout.LayoutParams(1, 0, .65f));
+        TextView credit = text("HARRY AI  •  DESIGNED BY SHAHIL", 9, Color.rgb(145, 119, 170), true);
+        credit.setGravity(Gravity.CENTER);
+        root.addView(credit);
+        setContentView(root);
+        title.setAlpha(0f); title.animate().alpha(1f).setDuration(550).start();
+        signIn.setAlpha(0f); signIn.animate().alpha(1f).setStartDelay(150).setDuration(550).start();
+    }
+
+    private void styleAuthField(EditText field, String hint) {
+        field.setTextColor(Color.WHITE);
+        field.setHintTextColor(Color.rgb(144, 122, 165));
+        field.setHint(hint);
+        field.setTextSize(14);
+        field.setPadding(dp(15), 0, dp(15), 0);
+        field.setBackground(round(Color.rgb(24, 13, 39), dp(15), Color.rgb(112, 66, 153)));
     }
 
     private void showDashboard() {
