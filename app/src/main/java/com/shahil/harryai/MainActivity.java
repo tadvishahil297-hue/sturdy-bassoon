@@ -124,7 +124,6 @@ public class MainActivity extends Activity {
     }
 
     private void showDashboard() {
-        super.onCreate(state);
         getWindow().setStatusBarColor(Color.rgb(2, 6, 12));
         getWindow().setNavigationBarColor(Color.rgb(2, 6, 12));
         getWindow().getDecorView().setSystemUiVisibility(0);
