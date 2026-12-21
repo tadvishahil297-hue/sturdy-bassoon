@@ -354,7 +354,17 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
         rp.topMargin = dp(7); page.addView(reply, rp);
 
-        TextView designTitle = text("HARRY AI 2.0  •  SIX SCREEN DESIGN", 10, cyan, true);\n        LinearLayout.LayoutParams dst = new LinearLayout.LayoutParams(-1,-2); dst.topMargin=dp(18); page.addView(designTitle,dst);\n        for (int i=0;i<6;i++) { final int target=i; String[] names={"1  AI Assistant Home","2  Voice Listening","3  Image Generation","4  Voice Assistant","5  Result Screen","6  Voice & Language Settings"}; addQuick(quick,"✦",names[i],()->showDesignScreen(target)); }\n\n        TextView footer = text("HARRY AI  •  DESIGNED BY SHAHIL", 9, muted, true);
+        TextView designTitle = text("HARRY AI 2.0  •  SIX SCREEN DESIGN", 10, cyan, true);
+        LinearLayout.LayoutParams dst = new LinearLayout.LayoutParams(-1,-2);
+        dst.topMargin=dp(18);
+        page.addView(designTitle,dst);
+        for (int i=0;i<6;i++) {
+            final int target=i;
+            String[] names={"1  AI Assistant Home","2  Voice Listening","3  Image Generation","4  Voice Assistant","5  Result Screen","6  Voice & Language Settings"};
+            addQuick(quick,"✦",names[i],()->showDesignScreen(target));
+        }
+
+        TextView footer = text("HARRY AI  •  DESIGNED BY SHAHIL", 9, muted, true);
         footer.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, -2);
         fp.topMargin = dp(20); page.addView(footer, fp);
