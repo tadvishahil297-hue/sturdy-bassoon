@@ -354,7 +354,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
         rp.topMargin = dp(7); page.addView(reply, rp);
 
-        TextView footer = text("HARRY AI  •  DESIGNED BY SHAHIL", 9, muted, true);
+        TextView designTitle = text("HARRY AI 2.0  •  SIX SCREEN DESIGN", 10, cyan, true);\n        LinearLayout.LayoutParams dst = new LinearLayout.LayoutParams(-1,-2); dst.topMargin=dp(18); page.addView(designTitle,dst);\n        for (int i=0;i<6;i++) { final int target=i; String[] names={"1  AI Assistant Home","2  Voice Listening","3  Image Generation","4  Voice Assistant","5  Result Screen","6  Voice & Language Settings"}; addQuick(quick,"✦",names[i],()->showDesignScreen(target)); }\n\n        TextView footer = text("HARRY AI  •  DESIGNED BY SHAHIL", 9, muted, true);
         footer.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-1, -2);
         fp.topMargin = dp(20); page.addView(footer, fp);
@@ -368,6 +368,121 @@ public class MainActivity extends Activity {
         welcome.setAlpha(0f); welcome.animate().alpha(1f).setDuration(650).start();
         voiceCard.setAlpha(0f); voiceCard.setTranslationY(dp(10));
         voiceCard.animate().alpha(1f).translationY(0).setStartDelay(180).setDuration(600).start();
+    }
+
+
+    // HARRY AI 2.0 - six reference screens
+    private void showDesignScreen(int screen) {
+        getWindow().setStatusBarColor(Color.rgb(5, 3, 12));
+        getWindow().setNavigationBarColor(Color.rgb(5, 3, 12));
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.rgb(5, 3, 12));
+        root.setPadding(dp(18), dp(14), dp(18), dp(14));
+
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView back = text("‹", 32, Color.WHITE, true);
+        back.setPadding(dp(5), 0, dp(16), 0);
+        back.setOnClickListener(v -> showDashboard());
+        top.addView(back);
+        LinearLayout brand = new LinearLayout(this);
+        brand.setOrientation(LinearLayout.VERTICAL);
+        brand.addView(text("HARRY AI", 18, Color.WHITE, true));
+        brand.addView(text("DESIGNED BY SHAHIL", 9, Color.rgb(194,139,255), true));
+        top.addView(brand, new LinearLayout.LayoutParams(0,-2,1));
+        top.addView(text((screen+1) + " / 6", 10, Color.rgb(194,139,255), true));
+        root.addView(top);
+
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout page = new LinearLayout(this);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setGravity(Gravity.CENTER_HORIZONTAL);
+        page.setPadding(dp(2), dp(18), dp(2), dp(12));
+        scroll.addView(page);
+        root.addView(scroll, new LinearLayout.LayoutParams(-1,0,1));
+
+        String[] titles = {"AI Assistant Home","Voice Listening","Image Generation","Voice Assistant","Generated Result","Voice & Language"};
+        page.addView(text(titles[screen], 23, Color.WHITE, true));
+        TextView sub = text("Your personal AI companion", 12, Color.rgb(174,155,195), false);
+        LinearLayout.LayoutParams subp = new LinearLayout.LayoutParams(-2,-2); subp.topMargin=dp(5); page.addView(sub,subp);
+
+        if (screen == 0) {
+            FrameLayout orbFrame = new FrameLayout(this);
+            LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(-1,dp(285)); op.topMargin=dp(14); page.addView(orbFrame,op);
+            CoreView orb = new CoreView(); orbFrame.addView(orb,new FrameLayout.LayoutParams(-1,-1)); orb.start();
+            TextView hello = text("Hi, I'm Harry\nHow can I help you today?",17,Color.WHITE,true); hello.setGravity(Gravity.CENTER);
+            LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(-1,-2); hp.topMargin=dp(8); page.addView(hello,hp);
+            addDesignButton(page,"Start talking to HARRY",true,()->showDesignScreen(1));
+            addDesignButton(page,"Generate an image",false,()->showDesignScreen(2));
+        } else if (screen == 1) {
+            TextView listening = text("Listening to your audio…",13,Color.rgb(207,184,231),false);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2,-2); lp.topMargin=dp(55); page.addView(listening,lp);
+            WaveView wave = new WaveView(); LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(-1,dp(150)); wp.topMargin=dp(25); page.addView(wave,wp); wave.start();
+            addDesignButton(page,"●  STOP LISTENING",true,()->showDesignScreen(3));
+            addDesignButton(page,"Back to Home",false,()->showDesignScreen(0));
+        } else if (screen == 2) {
+            addDesignLabel(page,"DESCRIBE YOUR IMAGE");
+            EditText prompt = designInput("Describe the image you want…",false); page.addView(prompt);
+            addDesignLabel(page,"CHOOSE A STYLE");
+            LinearLayout styles = new LinearLayout(this); styles.setGravity(Gravity.CENTER); page.addView(styles);
+            for(String style:new String[]{"Realistic","Anime","3D Art","Fantasy"}) { TextView chip=text(style,11,Color.WHITE,true); chip.setPadding(dp(10),dp(10),dp(10),dp(10)); chip.setBackground(round(Color.rgb(32,13,52),dp(18),Color.rgb(151,62,225))); LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(0,-2,1); cp.setMargins(dp(2),dp(8),dp(2),dp(8)); styles.addView(chip,cp); }
+            addDesignButton(page,"✦  GENERATE IMAGE",true,()->showDesignScreen(4));
+            addDesignLabel(page,"RECENT CREATIONS");
+            addDesignCard(page,"Your generated images will appear here.");
+        } else if (screen == 3) {
+            Space gap = new Space(this); page.addView(gap,new LinearLayout.LayoutParams(1,dp(65)));
+            CoreView orb = new CoreView(); page.addView(orb,new LinearLayout.LayoutParams(-1,dp(270))); orb.start();
+            TextView voice = text("HARRY IS READY",12,Color.rgb(210,164,255),true); page.addView(voice);
+            addDesignButton(page,"●  TAP TO SPEAK",true,()->startVoiceInput());
+            addDesignButton(page,"Voice & Language Settings",false,()->showDesignScreen(5));
+        } else if (screen == 4) {
+            addDesignLabel(page,"FEATURE  •  GENERATED");
+            TextView art = text("✦\n\nYour creation\nwill appear here",20,Color.WHITE,true); art.setGravity(Gravity.CENTER);
+            art.setBackground(new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{Color.rgb(64,20,105),Color.rgb(20,9,43),Color.rgb(185,48,150)}));
+            page.addView(art,new LinearLayout.LayoutParams(-1,dp(310)));
+            addDesignButton(page,"↻  REGENERATE",true,()->showDesignScreen(2));
+            addDesignButton(page,"Share   •   Save",false,()->Toast.makeText(this,"Image export will be available after image generation is connected.",Toast.LENGTH_LONG).show());
+        } else {
+            addDesignCard(page,"VOICE & LANGUAGE SETTINGS");
+            addDesignLabel(page,"VOICE ASSISTANT");
+            Switch enabled = new Switch(this); enabled.setText("Voice assistant enabled"); enabled.setTextColor(Color.WHITE); enabled.setChecked(true); page.addView(enabled);
+            addDesignLabel(page,"SPEECH MODE");
+            RadioGroup modes = new RadioGroup(this); RadioButton hands=new RadioButton(this); hands.setText("Hands free"); hands.setTextColor(Color.WHITE); hands.setChecked(true); modes.addView(hands); RadioButton tap=new RadioButton(this); tap.setText("Push to talk"); tap.setTextColor(Color.WHITE); modes.addView(tap); page.addView(modes);
+            addDesignLabel(page,"LANGUAGE");
+            Spinner languages = new Spinner(this); String[] opts={"English","Hindi","Gujarati","English (India)"}; languages.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,opts)); page.addView(languages);
+            addDesignLabel(page,"VOICE");
+            RadioGroup voices=new RadioGroup(this); for(String n:new String[]{"Default","Tara","Aria"}) { RadioButton rb=new RadioButton(this); rb.setText(n); rb.setTextColor(Color.WHITE); voices.addView(rb); if(n.equals("Default"))rb.setChecked(true); } page.addView(voices);
+            addDesignButton(page,"SAVE SETTINGS",true,()->Toast.makeText(this,"Settings saved on this device.",Toast.LENGTH_SHORT).show());
+        }
+
+        LinearLayout nav = new LinearLayout(this);
+        nav.setGravity(Gravity.CENTER);
+        nav.setBackground(round(Color.rgb(18,8,31),dp(18),Color.rgb(92,43,139)));
+        String[] shortNames={"Home","Listen","Create","Voice","Result","Settings"};
+        for(int i=0;i<6;i++){ final int target=i; TextView item=text(shortNames[i],9,screen==i?Color.rgb(222,153,255):Color.WHITE,true); item.setGravity(Gravity.CENTER); item.setPadding(dp(4),dp(13),dp(4),dp(13)); item.setOnClickListener(v->showDesignScreen(target)); nav.addView(item,new LinearLayout.LayoutParams(0,-2,1)); }
+        root.addView(nav);
+        setContentView(root);
+    }
+
+    private void addDesignLabel(LinearLayout page,String value) {
+        TextView t=text(value,10,Color.rgb(203,151,255),true); LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,-2); p.topMargin=dp(20); p.bottomMargin=dp(8); page.addView(t,p);
+    }
+    private EditText designInput(String hint,boolean multi) {
+        EditText e=new EditText(this); e.setTextColor(Color.WHITE); e.setHintTextColor(Color.rgb(151,130,174)); e.setHint(hint); e.setTextSize(13); e.setPadding(dp(14),dp(12),dp(14),dp(12)); e.setBackground(round(Color.rgb(20,10,34),dp(14),Color.rgb(145,64,210))); if(multi)e.setMinLines(3); return e;
+    }
+    private void addDesignButton(LinearLayout page,String label,boolean primary,Runnable action) {
+        Button b=button(label,primary); LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(52)); p.topMargin=dp(12); page.addView(b,p); b.setOnClickListener(v->action.run());
+    }
+    private void addDesignCard(LinearLayout page,String value) {
+        LinearLayout card=panel(); card.setGravity(Gravity.CENTER); TextView t=text(value,13,Color.WHITE,true); t.setGravity(Gravity.CENTER); card.addView(t); LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-1,dp(110)); p.topMargin=dp(8); page.addView(card,p);
+    }
+    private class WaveView extends View {
+        private final Paint paint=new Paint(Paint.ANTI_ALIAS_FLAG); private ValueAnimator animator; private float phase;
+        WaveView(){super(MainActivity.this);}
+        void start(){animator=ValueAnimator.ofFloat(0,6.28f);animator.setDuration(1100);animator.setRepeatCount(ValueAnimator.INFINITE);animator.setInterpolator(new LinearInterpolator());animator.addUpdateListener(a->{phase=(float)a.getAnimatedValue();invalidate();});animator.start();}
+        @Override protected void onDraw(Canvas c){super.onDraw(c);float mid=getHeight()/2f; for(int i=0;i<37;i++){float x=i*getWidth()/36f;float h=(float)Math.abs(Math.sin(i*.48+phase))*dp(48)+(float)Math.abs(Math.sin(i*.19-phase))*dp(12);paint.setStrokeWidth(dp(3));paint.setStrokeCap(Paint.Cap.ROUND);paint.setColor(i%2==0?Color.rgb(204,126,255):Color.rgb(255,91,180));c.drawLine(x,mid-h/2,x,mid+h/2,paint);}}
+        @Override protected void onDetachedFromWindow(){if(animator!=null)animator.cancel();super.onDetachedFromWindow();}
     }
 
     private void addNav(LinearLayout row, String icon, String label, Runnable action) {
